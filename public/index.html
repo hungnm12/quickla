@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temperature Control Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Heat Treatment Monitoring</p>
+          <h1>Temperature Control Dashboard</h1>
+          <p class="subtle">Realtime-like local monitoring for physics sampling and trend review.</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="chip">MySQL Localhost</div>
+          <button class="ghost-button" id="refreshButton" type="button">Refresh Data</button>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="panel zone-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Live Zones</p>
+              <h2>Heating Modules</h2>
+            </div>
+            <div class="legend">
+              <span><i class="dot stable"></i>Stable</span>
+              <span><i class="dot warning"></i>Warning</span>
+            </div>
+          </div>
+          <div class="zones" id="zoneCards"></div>
+        </section>
+
+        <section class="panel chart-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Trend Review</p>
+              <h2>Heat Trend Plot</h2>
+            </div>
+            <label class="inline-filter">
+              <span>Machine</span>
+              <select id="chartMachineFilter">
+                <option value="HT-1">HT-1</option>
+                <option value="HT-2">HT-2</option>
+                <option value="HT-3">HT-3</option>
+              </select>
+            </label>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="trendCanvas" width="900" height="360"></canvas>
+          </div>
+        </section>
+
+        <section class="panel form-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Store Data</p>
+              <h2>Add Measurement</h2>
+            </div>
+          </div>
+          <form id="measurementForm" class="data-form">
+            <label>
+              Machine
+              <select name="machine">
+                <option value="HT-1">HT-1</option>
+                <option value="HT-2">HT-2</option>
+                <option value="HT-3">HT-3</option>
+              </select>
+            </label>
+            <label>
+              Timestamp
+              <input type="datetime-local" name="timestamp" required />
+            </label>
+            <label>
+              Setting A
+              <input type="number" name="settingA" min="0" step="1" required />
+            </label>
+            <label>
+              Setting B
+              <input type="number" name="settingB" min="0" step="1" required />
+            </label>
+            <label>
+              Actual A
+              <input type="number" name="actualA" min="0" step="1" required />
+            </label>
+            <label>
+              Actual B
+              <input type="number" name="actualB" min="0" step="1" required />
+            </label>
+            <button type="submit" class="primary-button">Save to Local DB</button>
+            <p id="formStatus" class="status-line" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel export-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Export</p>
+              <h2>CSV / Excel-Compatible File</h2>
+            </div>
+          </div>
+          <form id="exportForm" class="export-form">
+            <label>
+              Machine
+              <select name="machine">
+                <option value="">All Machines</option>
+                <option value="HT-1">HT-1</option>
+                <option value="HT-2">HT-2</option>
+                <option value="HT-3">HT-3</option>
+              </select>
+            </label>
+            <label>
+              From Date
+              <input type="datetime-local" name="from" />
+            </label>
+            <label>
+              To Date
+              <input type="datetime-local" name="to" />
+            </label>
+            <button type="submit" class="primary-button">Export CSV</button>
+          </form>
+          <div class="stats-grid" id="quickStats"></div>
+        </section>
+
+        <section class="panel table-section">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">History</p>
+              <h2>Recent Measurements</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Machine</th>
+                  <th>Set A/B</th>
+                  <th>Actual A/B</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="historyTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
